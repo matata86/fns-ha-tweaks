@@ -27,6 +27,20 @@ fns_mushroom:
   ha-color-primary-80: "#bcc9ff"
   ha-color-primary-90: "#dfe6ff"
   ha-color-primary-95: "#eff2ff"
+  # Neutral scale with the same blue-grey tint as the palette (HA's own is pure grey): forms, dialogs, settings
+  ha-color-neutral-05: "#0b0e14"
+  ha-color-neutral-10: "#151a23"
+  ha-color-neutral-20: "#2a3342"
+  ha-color-neutral-30: "#3a4352"
+  ha-color-neutral-40: "#5e6878"
+  ha-color-neutral-50: "#727c8d"
+  ha-color-neutral-60: "#8b95a5"
+  ha-color-neutral-70: "#98a3b8"
+  ha-color-neutral-80: "#c3cad6"
+  ha-color-neutral-90: "#e9edf4"
+  ha-color-neutral-95: "#f3f5f9"
+  ha-color-text-secondary: "var(--secondary-text-color)"
+  ha-tooltip-background-color: "var(--secondary-background-color)"
   accent-color: "#ff8a4c"
   rgb-accent-color: "255, 138, 76"
   text-primary-color: "#ffffff"
@@ -135,7 +149,8 @@ fns_mushroom:
   mush-control-border-radius: 12px
   mush-card-primary-font-weight: 600
   mush-card-primary-letter-spacing: "-0.1px"
-  mush-card-secondary-font-size: 12px
+  mush-card-secondary-font-size: 13px
+  mush-card-secondary-letter-spacing: 0px
   mush-title-font-weight: 700
   mush-title-letter-spacing: "-0.4px"
 
@@ -152,6 +167,8 @@ fns_mushroom:
   ha-tile-icon-border-radius: 12px
   ha-tile-info-primary-font-weight: 600
   ha-tile-info-primary-letter-spacing: "-0.1px"
+  ha-tile-info-secondary-font-size: 13px
+  ha-tile-info-secondary-letter-spacing: 0px
 
   # Heading card — heavier title, subtitle as a small label (uppercase in CSS below)
   ha-heading-card-title-font-size: 18px
@@ -175,7 +192,7 @@ fns_mushroom:
 
   # --- Dialogs / popups (glass) ------------------------------------------------
   ha-dialog-border-radius: 24px
-  ha-dialog-surface-background: "var(--card-background-color)"
+  ha-dialog-surface-background: "var(--fns-dialog-bg)"
   # 2026-10-01: scrim without blur — blurring the whole screen was recomputed on every frame of the animated background; fns-scrim provides the dimming
   ha-dialog-scrim-backdrop-filter: "none"
   mdc-dialog-scrim-color: "var(--fns-scrim)"
@@ -492,6 +509,7 @@ fns_mushroom:
   #   (3) press feedback (scale on :active) removed 2026-10-10 — the whole card wobbled on click; (8) card entry removed: on page load cards appear
   #   one by one and animating each of them caused "jumping"; (2) the error alert pulse is in uix.style of foundry alert_row
   #   (rows come via auto-entities, the theme class does not reach them); (5) prefers-reduced-motion is honoured on phones.
+  # - Tile features of an inactive entity (switch, slider) use a quieter fill than the icon: fns-feature-inactive per mode.
   # - Helper class no-shadow (uix class) — card without shadow, e.g. nested in a stack-in-card.
   # - Mini graph: compact variant via ha-card:not(:has(.name)) — a mini-graph without a name (show.name: false) has no .name.
   #   2026-09-20 replaced the card_style/css_class billets of foundry mini_graph (per-element uix kept zombie instances in memory).
@@ -519,6 +537,8 @@ fns_mushroom:
       @media (prefers-reduced-motion: reduce) {
         :host, ha-card, ha-card * { animation: none !important; transition: none !important; }
       }
+
+      :host(.type-tile) ha-card:not(.active) hui-card-features { --feature-color: var(--fns-feature-inactive); }
 
       :host(.no-shadow) ha-card, ha-card.no-shadow {
         box-shadow: none !important;
@@ -635,6 +655,8 @@ fns_mushroom:
       fns-header-bg: "rgba(243, 245, 249, .72)"
       fns-card-border: "rgba(17, 24, 39, .06)"
       fns-scrim: "rgba(17, 24, 39, .40)"
+      fns-dialog-bg: "#ffffff"
+      fns-feature-inactive: "#828c9c"
       fns-ambient: "radial-gradient(1100px 640px at 6% -6%, rgba(63, 109, 245, .24), transparent 62%), radial-gradient(900px 560px at 100% 8%, rgba(20, 184, 166, .16), transparent 60%), var(--primary-background-color)"
       fns-ambient-a1: ".24"
       fns-ambient-a2: ".16"
@@ -648,7 +670,8 @@ fns_mushroom:
       # Text
       primary-text-color: "#111827"
       secondary-text-color: "#5b6472"
-      disabled-text-color: "#a3aab5"
+      disabled-text-color: "#828c9c"
+      disabled-color: "var(--fns-light-grey)"
       rgb-primary-text-color: "17, 24, 39"
       rgb-secondary-text-color: "91, 100, 114"
       # Accent
@@ -660,7 +683,7 @@ fns_mushroom:
       mush-rgb-state: "63, 109, 245"
       # Disabled entities: clearly blue, to differ from grey unavailable ones (disabled-text-color)
       state-icon-color: "#4f6fb3"
-      state-icon-unavailable-color: "#a3aab5"
+      state-icon-unavailable-color: "#828c9c"
       # Lines, shadows, forms
       divider-color: "rgba(17, 24, 39, .08)"
       outline-color: "rgba(17, 24, 39, .10)"
@@ -745,6 +768,8 @@ fns_mushroom:
       fns-header-bg: "rgba(11, 14, 20, .72)"
       fns-card-border: "rgba(255, 255, 255, .06)"
       fns-scrim: "rgba(2, 6, 12, .60)"
+      fns-dialog-bg: "#1a212c"
+      fns-feature-inactive: "#525c6b"
       fns-ambient: "radial-gradient(1100px 640px at 6% -6%, rgba(63, 109, 245, .34), transparent 62%), radial-gradient(900px 560px at 100% 8%, rgba(20, 184, 166, .20), transparent 60%), var(--primary-background-color)"
       fns-ambient-a1: ".34"
       fns-ambient-a2: ".20"
@@ -758,7 +783,8 @@ fns_mushroom:
       # Text
       primary-text-color: "#e8ecf4"
       secondary-text-color: "#98a3b8"
-      disabled-text-color: "#5e6878"
+      disabled-text-color: "#727c8d"
+      disabled-color: "var(--fns-dark-grey)"
       rgb-primary-text-color: "232, 236, 244"
       rgb-secondary-text-color: "152, 163, 184"
       # Accent
@@ -770,7 +796,7 @@ fns_mushroom:
       mush-rgb-state: "107, 140, 255"
       # Disabled entities: soft blue; unavailable ones stay dark grey
       state-icon-color: "#8fb0ec"
-      state-icon-unavailable-color: "#525c6b"
+      state-icon-unavailable-color: "#727c8d"
       # Lines, shadows, forms
       divider-color: "rgba(255, 255, 255, .07)"
       outline-color: "rgba(255, 255, 255, .10)"
