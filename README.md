@@ -67,6 +67,10 @@ A new version shows up in HACS like any other integration. **After downloading i
 
 Some visual extras read optional entities and are skipped when they do not exist: `sensor.light_color` (circadian tint; falls back to sun elevation), a `weather.*` entity (weather tint and layers), `sensor.pocasi_predpoved_2h` (precipitation forecast for the sun line), `input_select.pocasi_vrstva` (manual weather layer selection), `sensor.moon_faze` (waxing/waning direction of the moon phase in the popup) and `binary_sensor.advent`.
 
+## License
+
+[MIT](LICENSE)
+
 ---
 
 ## Support
